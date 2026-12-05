@@ -21,3 +21,25 @@ class Pet {
   float bodyRadius = 110;
   
   ArrayList<PVector> dirtSpots; 
+  
+  Pet() {
+    pos = new PVector(-150, 400);        // starts off screen to the left
+    vel = new PVector(0, 0);
+    acc = new PVector(0, 0);
+    target = new PVector(width / 2, 400); // the grooming table
+    
+    dirtLevel = 100;
+    hungerLevel = 100;
+    groomRequest = int(random(2));            // 0 = wash, 1 = brush
+    foodRequest = treatA + int(random(2));   // treat A or B
+    state = petEnter;
+    wrongActions = 0;
+    
+     // scatter dirt spots randomly on the pet
+    dirtSpots = new ArrayList<PVector>();
+    for (int i = 0; i < 6; i++) {
+      PVector offset = PVector.random2D();
+      offset.mult(random(15, 80));
+      dirtSpots.add(new PVector(offset.x, offset.y, random(30, 50)));
+    }
+  }
