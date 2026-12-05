@@ -113,5 +113,91 @@ class Pet {
   popStyle();
 }
 
+void drawRequestBubble() {
+float bubbleX = pos.x +150;
+float bubbleY = pos.y - 130;
+pushStyle();
+stroke(60);
+strokeWeight(3);
+fill(225);
+rect(bubbleX, bubbleY, 13,75, 18);
+ triangle(bubbleX - 50, bubbleY + 35, bubbleX - 25, bubbleY + 35, bubbleX - 70, bubbleY + 65); 
+ noStroke();
+ rect(bubbleX - 38, bubbleY +34, 30,6);
+ popStyle();
+ 
+    drawToolShape(groomRequest, bubbleX - 30, bubbleY, 45);
+    drawToolShape(foodRequest, bubbleX + 30, bubbleY, 45);
+    
+        // green tick over any request already finished
+    if (dirtLevel <= 0) drawTick(bubbleX - 30, bubbleY);
+    if (hungerLevel <= 0) drawTick(bubbleX + 30, bubbleY);
+}
 
+  void drawTick(float x, float y) {
+    pushStyle();
+    stroke(40, 180, 70);
+    strokeWeight(7);
+    noFill();
+    line(x - 14, y, x - 4, y + 12);
+    line(x - 4, y + 12, x + 16, y - 14);
+    popStyle();
+  }
+ 
+ // gameplay stuff //
+    // apply the selected tools effect
+  void applyCare(int toolType, float amount, boolean firstContact) {
+    if (toolType == wash || toolType == brush) {
+      if (dirtLevel <= 0) return;                 // already clean
+      if (toolType == groomRequest) {
+        dirtLevel = max(0, dirtLevel - amount);
+      } else if (firstContact) {
+        wrongActions++;
+      }
+    } else {
+      if (hungerLevel <= 0) return;               // already full
+      if (toolType == foodRequest) {
+        hungerLevel = max(0, hungerLevel - amount);
+      } else if (firstContact) {
+        wrongActions++;
+      }
+    }
+  }
+
+  // Grooming tools work anywhere on the body; food must reach the mouth
+  boolean isTouchedBy(Tool t) {
+    if (t.isFood()) {
+      PVector mouth = new PVector(pos.x, pos.y + 40);
+      return PVector.dist(t.pos, mouth) < t.radius + 25;
+    }
+    return PVector.dist(t.pos, pos) < bodyRadius;
+  }
+
+  boolean isFinished() {
+    return dirtLevel <= 0 && hungerLevel <= 0;
+  }
+
+  boolean isOutOfTime() {
+    return state == petActive && (millis() - startTime) > patienceMax;
+  }
+
+  // Money earned: faster + more accurate = more
+  int calculatePayout() {
+    float timeTaken = (millis() - startTime) / 1000.0;
+    float speedBonus = constrain(map(timeTaken, 5, 25, 2.0, 0.5), 0.5, 2.0);
+    float accuracyMultiplier = constrain(1.0 - (wrongActions * 0.15), 0.2, 1.0);
+    return round(basePay * speedBonus * accuracyMultiplier);
+  }
+
+  // Sends the pet sliding off to the right
+  void leave() {
+    state = petLeaving;
+    target = new PVector(width + 300, pos.y);
+  }
+
+  // True once the pet has slid off-screen and can be removed from the list
+  boolean isGone() {
+    return state == petLeaving && pos.x > width + 150;
+  }
+}
 }
