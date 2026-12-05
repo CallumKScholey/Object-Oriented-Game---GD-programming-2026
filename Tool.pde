@@ -53,13 +53,36 @@ popStyle();
 drawTool(type, pos.x, pos.y, size);
 }
 
+boolean isMouseOver() {
+return dist(mouseX,mouseY,pos.x,pos.y) < radius;
+}
+
+boolean isFood() {
+return type == treatA || type == treatB;
+}
+
+float getCareAmount() {
+if(isFood()) {
+return 1.5; // set amount for feeding
+}
+return constrain(vel.mag() *0.15, 0, 2.5); // takes the magnitude of tools velocity - the faster the better like youre scrubbing
+}
+
+void reset() {
+pos.set(homePos);
+vel.set(0,0);
+acc.set(0,0);
+dragging = false;
+touchingPet = false;
+}
+}
+
 void drawTool(int type, float x, float y, float size) {
 PImage img;
-  if (type == WASH) img = spongeImg;
-  else if (type == BRUSH) img = brushImg;
-  else if (type == TREAT_A) img = treatAImg;
-  else if (type == TREAT_B) img = treatBImg;
+  if (type == wash) img = spongeImg;
+  else if (type == brush) img = brushImg;
+  else if (type == treatA) img = treatAImg;
+  else if (type == treatB) img = treatBImg;
   image(img,x,y,size,size);
   return;
-}
 }
