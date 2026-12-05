@@ -43,3 +43,34 @@ class Pet {
       dirtSpots.add(new PVector(offset.x, offset.y, random(30, 50)));
     }
   }
+  
+   void update() {
+    // acceleration = pull toward target and slows down as it approaches
+    PVector power = PVector.sub(target, pos);
+    power.mult(0.004);
+    PVector delay = PVector.mult(vel, 0.12);
+    acc = PVector.sub(power, delay);
+
+    vel.add(acc);
+    pos.add(vel);
+
+    // start time when pet gets close to / reaches table
+    if (state == PET_ENTERING && PVector.dist(pos, target) < 15) {
+      state = PET_ACTIVE;
+      startTime = millis();
+    }
+  }
+  
+    void display() {
+    drawBody();
+    drawDirt();
+    drawBars();
+    if (state != petLeaving) {
+      drawRequestBubble();
+    }
+  }
+  
+  void drawPet() {
+  image(petImg, pos.x, pos.y, bodyRadius *2, bodyRadius *2);
+  }
+}
