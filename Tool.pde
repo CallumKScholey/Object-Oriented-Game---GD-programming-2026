@@ -2,6 +2,7 @@ class Tool {
 PVector homePos; //resting spot
 PVector pos; //position
 PVector vel; //velocity
+PVector acc; //acceleration wow
 
 int type; //which tool?
 float radius = 40; // overlap checks and such
@@ -17,6 +18,26 @@ dragging = false;
 touchingPet = false;
 }
 
+void update(){
+PVector go;
+float power;
+float delay;
+if(dragging) {
+go = new PVector(mouseX,mouseY); // chase mouse
+power = 0.12;
+delay = 0.7;
+}
+else {
+go = homePos;
+power = 0.03;
+delay = 0.85;
+}
+acc = PVector.sub(go, pos);
+acc.mult(power);
+vel.add(acc);
+vel.mult(delay);
+pos.add(vel);
+}
 
 void display() {
   float size;
