@@ -29,6 +29,16 @@ fill(0,60);
 ellipse(pos.x +8, pos.y +12, size, size *0.6) // shadow
 popStyle();
 }
+drawTool(type, pos.x, pos.y, size);
+}
 
+void drawTool(int type, float x, float y, float size) {
+PImage img;
+  if (type == WASH) img = spongeImg;
+  else if (type == BRUSH) img = brushImg;
+  else if (type == TREAT_A) img = treatAImg;
+  else if (type == TREAT_B) img = treatBImg;
+  image(img,x,y,size,size);
+  return;
 }
 }
