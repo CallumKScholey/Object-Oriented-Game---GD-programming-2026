@@ -47,6 +47,8 @@ textSize(28); // font size
   treatBImg = loadImage("treatB.png");
   winImg    = loadImage("win.png");
   loseImg   = loadImage("lose.png");
+  
+  
 }
 
 void draw(){
