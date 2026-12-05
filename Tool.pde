@@ -17,4 +17,18 @@ dragging = false;
 touchingPet = false;
 }
 
+
+void display() {
+  float size;
+if(dragging) {s = 95;}
+else {s = 80;}
+if(dragging) {
+pushStyle();
+noStroke();
+fill(0,60);
+ellipse(pos.x +8, pos.y +12, size, size *0.6) // shadow
+popStyle();
+}
+
+}
 }
