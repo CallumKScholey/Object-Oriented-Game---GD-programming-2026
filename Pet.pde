@@ -87,4 +87,31 @@ class Pet {
   image(dirtImg, pos.x +dirt.x, pos.y + dirt.y, size,size);
   }
   }
+  
+    // three bars left of the pet: patience + cleanliness, fullness
+  void drawBars() {
+    float bx = pos.x - 320;
+    float patience = 1.0;
+    if (state == petActive) {
+      patience = constrain(1.0 - (millis() - startTime) / patienceMax, 0, 1);
+    }
+    drawBar(bx, 330, 150, 16, patience, color(220, 50, 50); // patience
+    drawBar(bx, 360, 150, 16, 1.0 - dirtLevel / 100.0, color(70, 150, 240));    // cleanliness
+    drawBar(bx, 390, 150, 16, 1.0 - hungerLevel / 100.0, color(240, 160, 50));  // fullness
+  }
+  
+  void drawBar(float x, float y, float w, float h, float fraction, color c) { // w = width, h = height, c = color
+  pushStyle();
+  rectMode(CORNER);
+  stroke(40);
+  strokeWeight(2);
+  fill(220);
+  rect(x, y, w, h, 6);              // border of the bar
+  noStroke();
+  fill(c);
+  rect(x + 1, y + 1, (w - 2) * constrain(fraction, 0, 1), h - 2, 5);   // filled part within bounds of border
+  popStyle();
+}
+
+
 }
