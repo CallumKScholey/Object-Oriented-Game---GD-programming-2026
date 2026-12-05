@@ -73,4 +73,18 @@ class Pet {
   void drawPet() {
   image(petImg, pos.x, pos.y, bodyRadius *2, bodyRadius *2);
   }
+  
+  void drawDirt() {
+  float perSpot = 100 / dirtSpots.size();
+  pushStyle();
+  noStroke();
+  for(int i = 0; i<dirtSpots.size(); i++) {
+  PVector dirt = dirtSpots.get(i);
+  float dirtiness = constrain((dirtLevel - i *perSpot) / perSpot, 0.1);
+  if (dirtiness <= 0) continue;
+  float size = dirt.z * dirtiness;
+  tint(255, 230 *dirtiness);
+  image(dirtImg, pos.x +dirt.x, pos.y + dirt.y, size,size);
+  }
+  }
 }
