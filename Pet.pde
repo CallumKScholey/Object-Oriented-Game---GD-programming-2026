@@ -13,9 +13,11 @@ class Pet {
 
   // --- state and scoring ---
   int state;               // entering, active, or leaving
- // boolean happy;           // used to pick the face / exit mood
+  int petEnter = 0;
+  int petActive = 1;
+  int petLeaving = 2;
   int startTime;           //  when the pet became active
-  float patienceMax = 25000;   // ms the owner will wait
+  float patienceMax = 8000;   // ms the owner will wait
   int wrongActions;        // mistakes made 
   float basePay = 50;
   float bodyRadius = 110;
@@ -55,14 +57,14 @@ class Pet {
     pos.add(vel);
 
     // start time when pet gets close to / reaches table
-    if (state == PET_ENTERING && PVector.dist(pos, target) < 15) {
-      state = PET_ACTIVE;
+    if (state == petEnter && PVector.dist(pos, target) < 15) {
+      state = petActive;
       startTime = millis();
     }
   }
   
     void display() {
-    drawBody();
+    drawPet();
     drawDirt();
     drawBars();
     if (state != petLeaving) {
@@ -80,12 +82,13 @@ class Pet {
   noStroke();
   for(int i = 0; i<dirtSpots.size(); i++) {
   PVector dirt = dirtSpots.get(i);
-  float dirtiness = constrain((dirtLevel - i *perSpot) / perSpot, 0.1);
+  float dirtiness = constrain((dirtLevel - i *perSpot) / perSpot, 0,1);
   if (dirtiness <= 0) continue;
   float size = dirt.z * dirtiness;
   tint(255, 230 *dirtiness);
   image(dirtImg, pos.x +dirt.x, pos.y + dirt.y, size,size);
   }
+  popStyle();
   }
   
     // three bars left of the pet: patience + cleanliness, fullness
@@ -95,7 +98,7 @@ class Pet {
     if (state == petActive) {
       patience = constrain(1.0 - (millis() - startTime) / patienceMax, 0, 1);
     }
-    drawBar(bx, 330, 150, 16, patience, color(220, 50, 50); // patience
+    drawBar(bx, 330, 150, 16, patience, color(220, 50, 50)); // patience
     drawBar(bx, 360, 150, 16, 1.0 - dirtLevel / 100.0, color(70, 150, 240));    // cleanliness
     drawBar(bx, 390, 150, 16, 1.0 - hungerLevel / 100.0, color(240, 160, 50));  // fullness
   }
@@ -120,14 +123,12 @@ pushStyle();
 stroke(60);
 strokeWeight(3);
 fill(225);
-rect(bubbleX, bubbleY, 13,75, 18);
  triangle(bubbleX - 50, bubbleY + 35, bubbleX - 25, bubbleY + 35, bubbleX - 70, bubbleY + 65); 
- noStroke();
- rect(bubbleX - 38, bubbleY +34, 30,6);
+ ellipse(bubbleX, bubbleY, 200,90);
  popStyle();
  
-    drawToolShape(groomRequest, bubbleX - 30, bubbleY, 45);
-    drawToolShape(foodRequest, bubbleX + 30, bubbleY, 45);
+    drawTool(groomRequest, bubbleX - 30, bubbleY, 45.0);
+    drawTool(foodRequest, bubbleX + 30, bubbleY, 45.0);
     
         // green tick over any request already finished
     if (dirtLevel <= 0) drawTick(bubbleX - 30, bubbleY);
@@ -199,5 +200,4 @@ rect(bubbleX, bubbleY, 13,75, 18);
   boolean isGone() {
     return state == petLeaving && pos.x > width + 150;
   }
-}
 }

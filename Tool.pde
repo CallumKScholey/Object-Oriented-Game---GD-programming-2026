@@ -1,3 +1,4 @@
+
 class Tool {
 PVector homePos; //resting spot
 PVector pos; //position
@@ -14,6 +15,7 @@ type = tool;
 homePos = new PVector(x,y);
 pos = new PVector(0,0);
 vel = new PVector(0,0);
+acc = new PVector(0,0);
 dragging = false;
 touchingPet = false;
 }
@@ -41,13 +43,13 @@ pos.add(vel);
 
 void display() {
   float size;
-if(dragging) {s = 95;}
-else {s = 80;}
+if(dragging) {size = 95;}
+else {size = 80;}
 if(dragging) {
 pushStyle();
 noStroke();
 fill(0,60);
-ellipse(pos.x +8, pos.y +12, size, size *0.6) // shadow
+ellipse(pos.x +8, pos.y +12, size, size *0.6); // shadow
 popStyle();
 }
 drawTool(type, pos.x, pos.y, size);
@@ -75,10 +77,11 @@ acc.set(0,0);
 dragging = false;
 touchingPet = false;
 }
+
 }
 
 void drawTool(int type, float x, float y, float size) {
-PImage img;
+PImage img = null;
   if (type == wash) img = spongeImg;
   else if (type == brush) img = brushImg;
   else if (type == treatA) img = treatAImg;
